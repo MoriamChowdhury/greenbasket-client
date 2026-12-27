@@ -6,7 +6,7 @@ import { authClient } from "@/lib/auth-client";
 
 const menus: Record<string, [string, string][]> = {
   customer: [["/dashboard", "Overview"], ["/cart", "My Cart"], ["/dashboard/orders", "My Orders"], ["/dashboard/profile", "Profile"]],
-  manager: [["/dashboard", "Overview"], ["/dashboard/add-product", "Add Product"], ["/dashboard/profile", "Profile"]],
+    manager: [["/dashboard", "Overview"], ["/dashboard/products", "My Store"], ["/dashboard/add-product", "Add Product"], ["/dashboard/manage-orders", "Orders"], ["/dashboard/profile", "Profile"]],
   admin: [["/dashboard", "Overview"], ["/dashboard/profile", "Profile"]],
 };
 

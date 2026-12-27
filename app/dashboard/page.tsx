@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { authClient } from "@/lib/auth-client";
+import ManagerOverview from "@/components/ManagerOverview";
 
 type Data = {
   byStatus: { _id: string; count: number }[];
@@ -16,10 +17,13 @@ export default function OverviewPage() {
 
   useEffect(() => {
     if (role !== "customer") return;
-    fetch("/api/my/overview").then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setData).catch(() => setData({ byStatus: [], recent: [] }));
+    fetch("/api/my/overview")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then(setData)
+      .catch(() => setData({ byStatus: [], recent: [] }));
   }, [role]);
 
+  if (role === "manager") return <ManagerOverview />;
   if (role !== "customer") return <h1 className="text-2xl font-bold">Welcome, {session?.user.name}</h1>;
   if (!data) return <div className="h-40 animate-pulse rounded-2xl bg-[#E9EFE4]" />;
 
@@ -36,13 +40,18 @@ export default function OverviewPage() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         {stats.map(([label, value]) => (
-          <div key={label} className={card}><p className="text-sm">{label}</p><p className="text-3xl font-bold">{value}</p></div>
+          <div key={label} className={card}>
+            <p className="text-sm">{label}</p>
+            <p className="text-3xl font-bold">{value}</p>
+          </div>
         ))}
       </div>
       <div className={card}>
         <ResponsiveContainer width="100%" height={240}>
           <BarChart data={data.byStatus}>
-            <XAxis dataKey="_id" /><YAxis allowDecimals={false} /><Tooltip />
+            <XAxis dataKey="_id" />
+            <YAxis allowDecimals={false} />
+            <Tooltip />
             <Bar dataKey="count" fill="#315C42" />
           </BarChart>
         </ResponsiveContainer>
@@ -52,7 +61,9 @@ export default function OverviewPage() {
         {data.recent.length === 0 && <p>No orders yet.</p>}
         {data.recent.map((o) => (
           <p key={o._id} className="flex flex-wrap justify-between gap-2 border-t py-2 text-sm">
-            <span>{o.orderNumber}</span><span>৳{o.total}</span><span>{o.status}</span>
+            <span>{o.orderNumber}</span>
+            <span>৳{o.total}</span>
+            <span>{o.status}</span>
           </p>
         ))}
       </div>
