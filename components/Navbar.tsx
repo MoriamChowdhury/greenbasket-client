@@ -1,13 +1,11 @@
-
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, ShoppingCart, X } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
 import Logo from "@/components/Logo";
-
 
 export default function Navbar() {
   const { data: session, isPending } = authClient.useSession();
@@ -15,9 +13,22 @@ export default function Navbar() {
 
   const [menu, setMenu] = useState(false);
   const [profile, setProfile] = useState(false);
+  const [cartCount, setCartCount] = useState(0);
 
   const user = session?.user;
-  const cartCount = 0;
+  const userId = user?.id;
+
+  useEffect(() => {
+    if (!userId) return;
+    const load = () =>
+      fetch("/api/cart")
+        .then((r) => (r.ok ? r.json() : { count: 0 }))
+        .then((d) => setCartCount(d.count))
+        .catch(() => {});
+    load();
+    window.addEventListener("cart-updated", load);
+    return () => window.removeEventListener("cart-updated", load);
+  }, [userId]);
 
   const links = [
     { href: "/", label: "Home" },
@@ -45,11 +56,10 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-[#E5E9DE] bg-[#FBFAF5] text-[#263C2D] shadow-sm">
       <nav className="mx-auto flex max-w-7xl flex-wrap items-center gap-5 px-4 py-3">
-
         {/* Logo */}
         <div className="mr-auto">
-  <Logo />
-</div>
+          <Logo />
+        </div>
 
         {/* Navigation Links */}
         <div
@@ -62,7 +72,7 @@ export default function Navbar() {
               key={l.href}
               href={l.href}
               onClick={close}
-              className={`text-sm font-medium transition-colors duration-200 ${
+              className={`text-sm font-medium transition-colors ${
                 pathname === l.href
                   ? "font-bold text-[#315C42]"
                   : "text-[#58675A] hover:text-[#315C42]"
@@ -81,9 +91,8 @@ export default function Navbar() {
           className="relative rounded-full p-2 text-[#315C42] transition hover:bg-[#E9EFE4]"
         >
           <ShoppingCart size={22} />
-
-          <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#D99A55] px-1 text-xs font-bold text-white">
-            {cartCount}
+          <span className="absolute -right-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-[#D99A55] px-1 text-xs font-bold text-[#263C2D]">
+            {userId ? cartCount : 0}
           </span>
         </Link>
 
@@ -100,14 +109,8 @@ export default function Navbar() {
 
             {profile && (
               <div className="absolute right-0 mt-3 w-56 rounded-xl border border-[#E5E9DE] bg-white p-4 shadow-xl">
-                <p className="truncate font-semibold text-[#315C42]">
-                  {user.name}
-                </p>
-
-                <p className="mb-3 truncate text-sm text-[#7A877B]">
-                  {user.email}
-                </p>
-
+                <p className="truncate font-semibold text-[#315C42]">{user.name}</p>
+                <p className="mb-3 truncate text-sm text-[#58675A]">{user.email}</p>
                 <div className="border-t border-[#E5E9DE] pt-3">
                   <button
                     onClick={logout}
@@ -129,9 +132,7 @@ export default function Navbar() {
         >
           {menu ? <X size={23} /> : <Menu size={23} />}
         </button>
-
       </nav>
     </header>
   );
 }
-
