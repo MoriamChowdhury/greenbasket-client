@@ -7,8 +7,7 @@ import { authClient } from "@/lib/auth-client";
 const menus: Record<string, [string, string][]> = {
   customer: [["/dashboard", "Overview"], ["/cart", "My Cart"], ["/dashboard/orders", "My Orders"], ["/dashboard/profile", "Profile"]],
     manager: [["/dashboard", "Overview"], ["/dashboard/products", "My Store"], ["/dashboard/add-product", "Add Product"], ["/dashboard/manage-orders", "Orders"], ["/dashboard/profile", "Profile"]],
-  admin: [["/dashboard", "Overview"], ["/dashboard/profile", "Profile"]],
-};
+  admin: [["/dashboard", "Overview"], ["/dashboard/managers", "Managers"], ["/dashboard/transactions", "Transactions"], ["/dashboard/stores", "Stores"], ["/dashboard/profile", "Profile"]],};
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const { data: session, isPending } = authClient.useSession();

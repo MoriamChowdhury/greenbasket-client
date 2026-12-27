@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { authClient } from "@/lib/auth-client";
 import ManagerOverview from "@/components/ManagerOverview";
+import AdminOverview from "@/components/AdminOverview";
 
 type Data = {
   byStatus: { _id: string; count: number }[];
@@ -24,6 +25,7 @@ export default function OverviewPage() {
   }, [role]);
 
   if (role === "manager") return <ManagerOverview />;
+    if (role === "admin") return <AdminOverview />;
   if (role !== "customer") return <h1 className="text-2xl font-bold">Welcome, {session?.user.name}</h1>;
   if (!data) return <div className="h-40 animate-pulse rounded-2xl bg-[#E9EFE4]" />;
 
