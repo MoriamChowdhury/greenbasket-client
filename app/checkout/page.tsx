@@ -18,6 +18,7 @@ export default function CheckoutPage() {
   const [items, setItems] = useState<Item[] | null>(null);
   const [delivery, setDelivery] = useState({ name: "", phone: "", address: "" });
   const [step, setStep] = useState<"address" | "review" | "done">("address");
+  const [method, setMethod] = useState("cod");
   const [loading, setLoading] = useState(false);
   const userId = session?.user.id;
 
@@ -35,17 +36,18 @@ export default function CheckoutPage() {
     setStep("review");
   }
 
-   async function placeOrder() {
+  async function placeOrder() {
     setLoading(true);
     try {
       await new Promise((resolve) => setTimeout(resolve, 1200)); // loader dekhanor jonno
       const res = await fetch("/api/orders", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(delivery),
+        body: JSON.stringify({ ...delivery, paymentMethod: method }),
       });
       const data = await res.json();
       if (!res.ok) return void toast.error(data.message);
+      if (data.url) return void (window.location.href = data.url);
       setStep("done");
       window.dispatchEvent(new Event("cart-updated"));
     } catch {
@@ -63,7 +65,7 @@ export default function CheckoutPage() {
 
   return (
     <main className="min-h-screen bg-[#F5F3E9] px-4 py-10 text-[#263C2D]">
-        {loading && <OrderLoader />}
+      {loading && <OrderLoader />}
       <div className="mx-auto max-w-xl space-y-4 rounded-3xl bg-[#FFFDF7] p-6 shadow-xl">
         {step === "done" ? (
           <div className="text-center">
@@ -91,7 +93,10 @@ export default function CheckoutPage() {
             <p className="flex justify-between"><span>Discount</span><span>−৳{(subtotal - payable).toFixed(2)}</span></p>
             <p className="flex justify-between"><span>Delivery charge</span><span>৳{charge}</span></p>
             <p className="flex justify-between text-lg font-bold"><span>Total</span><span>৳{(payable + charge).toFixed(2)}</span></p>
-            <p className="rounded-xl border p-3 text-sm">Payment: Cash on Delivery</p>
+            <select aria-label="Payment method" value={method} onChange={(e) => setMethod(e.target.value)} className={input}>
+              <option value="cod">Cash on Delivery</option>
+              <option value="online">Online Payment (SSLCommerz)</option>
+            </select>
             <button onClick={placeOrder} disabled={loading} className={button}>
               {loading ? "Placing order..." : "Place Order"}
             </button>
