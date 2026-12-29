@@ -12,9 +12,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <body>
         <Navbar />
-{children}
-<Footer />
-<AiAssistant />
+        {children}
+        <Footer />
+        <AiAssistant />
         <Toaster position="top-center" />
       </body>
     </html>
