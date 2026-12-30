@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShoppingBasket, Store } from "lucide-react";
+import { Heart, ShoppingBasket, Store } from "lucide-react";
 import toast from "react-hot-toast";
 
 export type Product = {
@@ -25,12 +25,24 @@ export default function ProductCard({ product: p }: { product: Product }) {
     window.dispatchEvent(new Event("cart-updated"));
   }
 
+  async function save() {
+    const res = await fetch(`/api/wishlist/${p._id}`, { method: "POST" });
+    if (res.status === 401) return router.push("/login");
+    const data = await res.json();
+    if (res.ok) toast.success(data.message);
+    else toast.error(data.message);
+  }
+
   return (
     <article className="group flex h-full flex-col rounded-[2rem] rounded-tr-md border border-[#E1E6DB] bg-[#FFFDF7] p-3 text-[#263C2D] transition duration-500 hover:-translate-y-2 hover:shadow-2xl">
       <div className="relative overflow-hidden rounded-[1.5rem] rounded-tr-sm">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={p.image} alt={p.name} className="aspect-square w-full object-cover transition duration-700 group-hover:scale-110" />
         {off > 0 && <span className="absolute left-3 top-3 rounded-full bg-[#D99A55] px-3 py-1 text-xs font-black">{off}% OFF</span>}
+        <button onClick={save} aria-label="Save to wishlist" title="Save to wishlist"
+          className="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full bg-white/90 text-red-600 transition hover:scale-110">
+          <Heart size={18} />
+        </button>
         <span className={`absolute bottom-3 left-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold ${p.stock > 0 ? "text-green-700" : "text-red-700"}`}>
           ● {p.stock > 0 ? "In stock" : "Out of stock"}
         </span>
