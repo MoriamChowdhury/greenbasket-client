@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { motion } from "motion/react";
 import Hero from "@/components/Hero";
@@ -54,9 +55,19 @@ export default function HomePage() {
         ) : featured.length === 0 ? (
           <p className="text-center">No products available.</p>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.slice(0, 4).map((p) => <ProductCard key={p._id} product={p} />)}
-          </div>
+          <>
+            <div className="mb-5 flex justify-end">
+              <Link href="/shop" className="group flex items-center gap-2 font-bold text-[#315C42]">
+                View All
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-[#315C42] text-xl text-white transition group-hover:translate-x-1 group-hover:bg-[#D99A55]">
+                  ›
+                </span>
+              </Link>
+            </div>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {featured.slice(0, 8).map((p) => <ProductCard key={p._id} product={p} />)}
+            </div>
+          </>
         )}
       </Section>
 
