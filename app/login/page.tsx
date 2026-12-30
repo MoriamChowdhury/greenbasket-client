@@ -86,9 +86,7 @@ export default function LoginPage() {
                 <input name="remember" type="checkbox" defaultChecked className="h-4 w-4 accent-[#315C42]" />
                 Remember me
               </label>
-              <button type="button" onClick={() => toast("Password reset coming soon")} className="font-semibold text-[#315C42]">
-                Forgot password?
-              </button>
+              <Link href="/forgot-password" className="font-semibold text-[#315C42]">Forgot password?</Link>
             </div>
 
             <motion.button whileHover={{ y: -2 }} whileTap={{ scale: 0.98 }} type="submit" disabled={loading}
