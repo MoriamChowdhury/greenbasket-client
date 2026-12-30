@@ -8,6 +8,7 @@ import { ArrowLeft, ShieldCheck, ShoppingCart, Store, Truck } from "lucide-react
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import type { Product } from "@/components/ProductCard";
+import Reviews from "@/components/Reviews";
 
 type Details = Product & { description: string; store?: { name: string; address?: string } };
 
@@ -110,6 +111,8 @@ export default function ProductDetailsPage() {
             </div>
           </div>
         </motion.div>
+
+        <Reviews productId={id} />
       </div>
     </main>
   );
