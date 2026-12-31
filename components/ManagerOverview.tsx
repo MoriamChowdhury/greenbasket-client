@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -17,7 +18,7 @@ export default function ManagerOverview() {
   }, []);
 
   if (error) return <p className="text-red-700">{error}</p>;
-  if (!stats) return <p>Loading...</p>;
+  if (!stats) return <Skeleton />;
   const chart = ["Available", "Low Stock", "Out of Stock", "Pending", "Completed"]
     .map((name) => ({ name, value: stats[name] }));
 

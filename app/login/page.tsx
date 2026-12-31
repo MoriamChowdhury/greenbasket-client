@@ -16,7 +16,7 @@ const icon = "absolute left-4 top-1/2 -translate-y-1/2 text-[#58675A]";
 function getRedirectPath() {
   const params = new URLSearchParams(window.location.search);
   const path = params.get("callbackUrl") || params.get("redirect");
-  return path && path.startsWith("/") && !path.startsWith("//") && !path.includes("\\") ? path : "/";
+  return path && path.startsWith("/") && !path.startsWith("//") && !path.includes("\\") ? path : "/dashboard";
 }
 
 export default function LoginPage() {

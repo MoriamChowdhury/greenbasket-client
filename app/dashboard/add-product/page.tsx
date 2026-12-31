@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -64,7 +65,7 @@ export default function AddProductPage() {
     }
   }
 
-  if (isPending || role !== "manager") return <p className="p-10 text-center">Loading...</p>;
+  if (isPending || role !== "manager") return <Skeleton />;
 
   return (
     <main className="mx-auto max-w-xl px-4 py-10">

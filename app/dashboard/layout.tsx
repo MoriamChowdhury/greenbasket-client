@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -18,7 +19,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     if (!isPending && !session) router.replace(`/login?redirect=${pathname}`);
   }, [isPending, session, pathname, router]);
 
-  if (!session) return <p className="min-h-screen p-10 text-center">Loading...</p>;
+  if (!session) return <Skeleton />;
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F5F3E9] text-[#263C2D] md:flex-row">

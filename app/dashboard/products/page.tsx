@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import toast from "react-hot-toast";
 
@@ -34,7 +35,7 @@ export default function MyStorePage() {
       discountPrice: f.discountPrice ? Number(f.discountPrice) : null });
   }
 
-  if (!items) return <p>Loading...</p>;
+  if (!items) return <Skeleton />;
   if (!items.length) return <p>No products available.</p>;
 
   return (

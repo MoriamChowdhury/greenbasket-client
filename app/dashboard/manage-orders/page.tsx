@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -25,7 +26,7 @@ export default function ManageOrdersPage() {
     load();
   }
 
-  if (!orders) return <p>Loading...</p>;
+  if (!orders) return <Skeleton />;
   if (!orders.length) return <p>No orders have been placed.</p>;
 
   return (

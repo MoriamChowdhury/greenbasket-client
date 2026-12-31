@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -57,7 +58,7 @@ export default function CheckoutPage() {
     }
   }
 
-  if (!userId || !items) return <p className="min-h-screen p-10 text-center">Loading...</p>;
+  if (!userId || !items) return <Skeleton />;
 
   const subtotal = items.reduce((s, i) => s + i.product.price * i.quantity, 0);
   const payable = items.reduce((s, i) => s + (i.product.discountPrice ?? i.product.price) * i.quantity, 0);

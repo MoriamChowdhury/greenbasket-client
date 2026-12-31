@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
@@ -51,7 +52,7 @@ export default function ProductDetailsPage() {
   }
 
   if (error) return <p className="min-h-screen p-10 text-center text-red-700">{error}</p>;
-  if (!session || !product) return <p className="min-h-screen p-10 text-center">Loading...</p>;
+  if (!session || !product) return <Skeleton />;
 
   const off = product.discountPrice != null
     ? Math.round((1 - product.discountPrice / product.price) * 100)

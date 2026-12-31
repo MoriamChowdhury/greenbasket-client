@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
@@ -51,7 +52,7 @@ export default function HomePage() {
         }
       >
         {!featured ? (
-          <p className="text-center">Loading...</p>
+          <Skeleton />
         ) : featured.length === 0 ? (
           <p className="text-center">No products available.</p>
         ) : (

@@ -1,14 +1,15 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 
 type Manager = { _id: string; name: string; email: string; isActive?: boolean };
 
 export default function ManagersPage() {
-  const [list, setList] = useState<Manager[]>([]);
+  const [list, setList] = useState<Manager[] | null>(null);
   const load = useCallback(
     () => fetch("/api/admin/managers").then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setList).catch(() => toast.error("Could not load managers")),
+      .then(setList).catch(() => { setList([]); toast.error("Could not load managers"); }),
     [],
   );
   useEffect(() => { load(); }, [load]);
@@ -22,6 +23,8 @@ export default function ManagersPage() {
     else toast.error("Update failed");
     load();
   }
+
+  if (!list) return <Skeleton />;
 
   return (
     <div className="space-y-3">

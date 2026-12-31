@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import { useCallback, useEffect, useState } from "react";
 import toast from "react-hot-toast";
 import ProductCard, { type Product } from "@/components/ProductCard";
@@ -20,7 +21,7 @@ export default function WishlistPage() {
     load();
   }
 
-  if (!items) return <p>Loading...</p>;
+  if (!items) return <Skeleton />;
   if (!items.length) return <p>Your wishlist is empty.</p>;
 
   return (

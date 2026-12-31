@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 import { useEffect, useState } from "react";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
@@ -10,7 +11,7 @@ export default function AdminOverview() {
     fetch("/api/admin/overview").then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData).catch(() => setData({ stats: {}, chart: [] }));
   }, []);
-  if (!data) return <p>Loading...</p>;
+  if (!data) return <Skeleton />;
 
   return (
     <div className="space-y-6">

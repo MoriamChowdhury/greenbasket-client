@@ -1,4 +1,5 @@
 "use client";
+import Skeleton from "@/components/Skeleton";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -54,7 +55,7 @@ export default function CartPage() {
     }
   }
 
-  if (!userId || !items) return <p className="min-h-screen p-10 text-center">Loading...</p>;
+  if (!userId || !items) return <Skeleton />;
 
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
   const total = items.reduce((sum, i) => sum + (i.product.discountPrice ?? i.product.price) * i.quantity, 0);
